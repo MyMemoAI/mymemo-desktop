@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-set-fill-copied-link"
+description = "Enables the set_fill_copied_link command without any pre-configured scope."
+commands.allow = ["set_fill_copied_link"]
+
+[[permission]]
+identifier = "deny-set-fill-copied-link"
+description = "Denies the set_fill_copied_link command without any pre-configured scope."
+commands.deny = ["set_fill_copied_link"]
