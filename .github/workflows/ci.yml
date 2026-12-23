@@ -16,8 +16,6 @@ concurrency:
 jobs:
   test:
     name: Tests and build (${{ matrix.name }})
-    # Free on a public repository. While it is private, Mac and Windows minutes cost extra: run it by hand then.
-    if: github.event_name == 'workflow_dispatch' || !github.event.repository.private
     strategy:
       fail-fast: false
       matrix:
