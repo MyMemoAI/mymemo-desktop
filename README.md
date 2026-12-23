@@ -34,8 +34,9 @@ the web app.
 Google and others refuse to sign anyone in inside an app's own window. So the web app makes a request with a PKCE
 challenge and opens it in the browser; after signing in there, the browser opens
 `mymemo://sign-in?code=…&requestId=…`. The shell hands both to the web app, which exchanges the one-time code together
-with the PKCE verifier for a session. Only the window that asked has the verifier, so the link is worth nothing to
-anyone else.
+with the PKCE verifier for a session. Only the window that asked has the verifier, so another program that sees the link
+can't use its code. PKCE doesn't say who made a request: another program could start a sign-in of its own, which is why
+the page in the browser asks before it makes a code.
 
 ### Permissions
 
