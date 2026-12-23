@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Tests and build (${{ matrix.name }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Mac, runner: macos-latest, bundle: app }
+          - { name: Windows, runner: windows-latest, bundle: nsis }
+    runs-on: ${{ matrix.runner }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86  # v6
+        with:
+          version: 10
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: cargo test --locked
+        working-directory: src-tauri
+      - run: pnpm tauri build --bundles ${{ matrix.bundle }}
+      # An unsigned build of this commit, to try before a release.
+      - name: Pack the app
+        run: |
+          mkdir -p dist
+          bundle=src-tauri/target/release/bundle
+          if [ "$RUNNER_OS" = macOS ]; then
+            codesign --verify --deep --strict "$bundle/macos/MyMemo.app"
+            ditto -c -k --keepParent "$bundle/macos/MyMemo.app" dist/MyMemo-mac-unsigned.zip
+          else
+            cp "$bundle"/nsis/*-setup.exe dist/
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7
+        with:
+          name: mymemo-${{ runner.os }}
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 14

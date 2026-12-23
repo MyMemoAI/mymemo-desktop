@@ -1,0 +1,9 @@
+node_modules/
+target/
+src-tauri/gen/
+dist/
+.DS_Store
+*.p12
+*.p8
+*.key
+__pycache__/

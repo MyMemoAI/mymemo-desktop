@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "start-page",
+  "description": "The bundled page a window shows until the web app can be reached.",
+  "windows": ["main", "quick-save"],
+  "permissions": ["allow-start-info"]
+}

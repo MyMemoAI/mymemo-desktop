@@ -1,0 +1,9 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "web-app",
+  "description": "The MyMemo web app: one command, whose calls src/bridge.rs lists and checks.",
+  "windows": ["main", "page-*", "quick-save"],
+  "local": false,
+  "remote": { "urls": ["https://app.mymemo.ai/*"] },
+  "permissions": ["allow-web-call"]
+}
